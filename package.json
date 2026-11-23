@@ -8,7 +8,7 @@
     "email": "support@3b-fly.eu"
   },
   "license": "see license in 'LICENSE' file",
-  "dependencies": {
+  "devDpendencies": {
     "grunt": "^1.4.1",
     "grunt-banner": "^0.6.0",
     "grunt-cli": "^1.4.3",
