@@ -159,7 +159,7 @@ bbbfly.editbox._setText = function(text,update,forceChange){
 
   if(text === ''){text = null;}
   var changed = ((this.Text !== text) || forceChange);
-
+  
   this.Text = text;
   if(!changed){return true;}
 
@@ -232,7 +232,7 @@ bbbfly.editbox._setCaretPos = function(pos){
   }
   else if(Function.isFunction(iNode.createTextRange)){
     var range = iNode.createTextRange();
-
+    
     range.collapse(true);
     range.moveEnd('character',pos);
     range.moveStart('character',pos);
@@ -291,7 +291,7 @@ bbbfly.editbox._doCreate = function(def,ref,node){
   if(def.InputPanel !== null){
     var inputDef = Object.isObject(def.InputPanel)
       ? def.InputPanel : {};
-
+    
     ng_MergeDef(inputDef,{
       Type: 'bbbfly.Frame',
       id: this.ID + '_I',
@@ -315,7 +315,7 @@ bbbfly.editbox._doCreate = function(def,ref,node){
         input.className = 'Input';
 
         input.spellcheck = false;
-
+    
         input.style.zIndex = 1;
         input.style.display = 'block';
         input.style.position = 'absolute';
@@ -466,7 +466,7 @@ bbbfly.editbox._updateInputValue = function(){
 
   var text = this.GetText();
   var altText = this.GetAltText();
-
+  
   if(String.isString(text) && text){
     this._AltTextMode = false;
     iNode.value = text;
@@ -494,7 +494,7 @@ bbbfly.editbox._doFocus = function(input,event){
   ){return;}
 
   this.SetSelected(true,false);
-
+  
   if(
     this.SelectText && !this._AltTextMode
     && this.Enabled && !this.ReadOnly
@@ -607,7 +607,7 @@ bbbfly.editbox._doKeyUp = function(input,event){
 
           var altLng = altText.length;
           var rootLng = (altLng - trailLng);
-
+          
           if(trailLng && (altText.substring(rootLng) === trail)){
             altText = altText.substring(0,rootLng);
             text = text.substring(0,pos);
@@ -772,7 +772,7 @@ bbbfly.dropdbox._updateDropDownPosition = function(ddCtrl){
     ng_EndMeasureElement(editNode);
 
     var parentNode = ddNode.parentNode;
-
+    
     ng_BeginMeasureElement(parentNode);
     var parentW = ng_ClientWidthEx(parentNode);
     var parentH = ng_ClientHeightEx(parentNode);
@@ -859,7 +859,7 @@ bbbfly.dropdbox._updateDropDownPosition = function(ddCtrl){
 
   var ddHolder = document.getElementById(this.ID+'_H');
   if(ddHolder){ng_SetBounds(ddHolder,hBounds);}
-
+  
   if(ddCtrl.SetBounds(dBounds)){
     ddCtrl.Update();
   }
@@ -1077,7 +1077,7 @@ ngUserControls['bbbfly_edit'] = {
   OnInit: function(){
     ngRegisterControlType('bbbfly.Edit',bbbfly.Edit);
     ngRegisterControlType('bbbfly.Memo',bbbfly.Memo);
-
+    
     ngRegisterControlType('bbbfly.EditBox',bbbfly.EditBox);
     ngRegisterControlType('bbbfly.DropDownBox',bbbfly.DropDownBox);
   }

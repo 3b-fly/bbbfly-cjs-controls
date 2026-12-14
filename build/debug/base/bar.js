@@ -624,7 +624,7 @@ bbbfly.bar._slide = function(bar,vars){
 
   if(Object.isObject(sFrame)){
     sFrame = ng_CopyVar(sFrame);
-
+    
     if(!slideMajor){
       delete sFrame[frameNames.major.start];
       delete sFrame[frameNames.major.end];
@@ -643,7 +643,7 @@ bbbfly.bar._slide = function(bar,vars){
 
   var dims = bar.GetSlideDims();
   bar.DoUpdatePanel(cPanel,dims);
-
+  
   return true;
 };
 bbbfly.Bar = function(def,ref,parent){

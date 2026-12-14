@@ -840,7 +840,7 @@ bbbfly.fileuploader._getProgressText = function(){
 };
 bbbfly.fileloader._addFile = function(fileData){
   if(!Object.isObject(fileData)){return false;}
-
+  
   var fileId = this._ClientFileId++;
   fileId = '__client_file_'+fileId+'__';
 

@@ -609,10 +609,10 @@ bbbfly.frame._createControlsDef = function(def,refDef){
     if(Object.isObject(def.ControlsPanel)){
       refDef.ControlsPanel = ng_CopyVar(def.ControlsPanel);
     }
-
+  
     var overflowX = bbbfly.Renderer.overflow.hidden;
     var overflowY = bbbfly.Renderer.overflow.hidden;
-
+  
     if(Object.isObject(def.Data)){
       if(def.Data.hasOwnProperty('OverflowX')){
         overflowX = def.Data.OverflowX;
@@ -623,7 +623,7 @@ bbbfly.frame._createControlsDef = function(def,refDef){
         delete def.Data.OverflowY;
       }
     }
-
+  
     ng_MergeDef(refDef,{
       ControlsPanel: {
         L:0,T:0,R:0,B:0,
@@ -670,7 +670,7 @@ bbbfly.frame._setControlsRef = function(def,refs){
 };
 bbbfly.frame._doUpdate = function(node){
   if(!this.DoUpdate.callParent(node)){return false;}
-
+  
   this.DoUpdateControls(node);
   return true;
 };
@@ -765,7 +765,7 @@ bbbfly.frame._doUpdateFramePanel = function(){
 bbbfly.frame._doUpdateControlsPanel = function(){
   var cPanel = this.GetControlsPanel();
   var dims = this.GetFrameDims();
-
+  
   this.DoUpdatePanel(cPanel,dims);
 };
 bbbfly.frame._needsFramePanel = function(){

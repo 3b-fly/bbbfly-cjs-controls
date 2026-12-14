@@ -35,7 +35,7 @@ bbbfly.wrapper._onUpdate = function(){
         if(!opts.AutoSize){overflowX = bbbfly.Renderer.overflow.auto;}
       break;
     }
-
+      
     cHolder.SetOverflow(overflowX,overflowY,false);
   }
   return true;
