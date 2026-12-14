@@ -351,6 +351,18 @@ bbbfly.MapBox = function(def,ref,parent){
       });
     }
 
+    if(mapControls & bbbfly.MapBox.control.export){
+      ng_MergeDef(def,{
+        Controls: {
+          Export: {
+            Type: 'bbbfly.MapExport',
+            style: { zIndex: 3 },
+            Data: { Visible: false }
+          }
+        }
+      });
+    }
+
     if(mapControls & bbbfly.MapBox.control.drawBar){
       ng_MergeDef(def,{
         Controls: {
@@ -405,13 +417,14 @@ bbbfly.MapBox.control = {
   none: 0,
   copyrights: 1,
   layers: 2,
-  drawBar: 4,
-  modeBar: 8,
-  sideBar: 16,
-  zoomSlider: 32,
+  export: 4,
+  drawBar: 8,
+  modeBar: 16,
+  sideBar: 32,
+  zoomSlider: 64,
 
-  drawMarker: 64,
-  drawGeometry: 128
+  drawMarker: 128,
+  drawGeometry: 256
 };
 ngUserControls = ngUserControls || [];
 ngUserControls['bbbfly_map_box'] = {

@@ -153,6 +153,17 @@ bbbfly.MapSideBar = function(def,ref,parent){
       };
     }
 
+    if(mapControls & bbbfly.MapBox.control.export){
+      mapCtrlsDef.Export = {
+        Data: {
+          Action: bbbfly.MapSideBar.action.map_control,
+          Target: bbbfly.map.control.export.control_type,
+          AltRes: 'bbbfly_map_control_sidebar_export',
+          Group: { selected: 'map_control' }
+        }
+      };
+    }
+
     if(mapControls & bbbfly.MapBox.control.copyrights){
       mapCtrlsDef.Copyrights = {
         Data: {
