@@ -15,7 +15,21 @@ module.exports = function(grunt) {
   controlsJSON.Copyright = packageJSON.author.name;
 
   var normalizeLinebreak = function(text){
-    return text.replace(/( |\t)*(\r\n|\n\r|\r|\n)/g,'\n');
+    return String(text).replace(/(\r\n|\n\r|\r|\n)/g, '\n');
+  };
+
+  var normalizeDirectory = function(dirPath,filePattern){
+    grunt.file.recurse(dirPath,
+      function(abspath,rootdir,subdir,filename){
+        if(filePattern.test(filename)){
+          var content = grunt.file.read(abspath);
+          var normalized = normalizeLinebreak(content);
+          if(normalized !== content){
+            grunt.file.write(abspath, normalized);
+          }
+        }
+      }
+    );
   };
 
   grunt.initConfig({
@@ -213,8 +227,34 @@ module.exports = function(grunt) {
       }
       grunt.file.write(
         buildPath+'/controls.json',
-        JSON.stringify(controlsJSON,null,2)
+        normalizeLinebreak(JSON.stringify(controlsJSON,null,2))
       );
+    }
+  );
+
+  grunt.task.registerTask(
+    'normalizeBuild',
+    'Normalizes line endings to LF in built text files',
+    function(){
+      if(grunt.file.exists(buildPath)){
+        normalizeDirectory(
+          buildPath,
+          /\.(js|css|json|html|htm|xml|svg|txt|md)$/i
+        );
+      }
+    }
+  );
+
+  grunt.task.registerTask(
+    'normalizeDocs',
+    'Normalizes line endings to LF in generated docs files',
+    function(){
+      if(grunt.file.exists(docsPath)){
+        normalizeDirectory(
+          docsPath,
+          /\.(html|htm|css|js|json|xml|svg|txt|md)$/i
+        );
+      }
     }
   );
 
@@ -226,11 +266,12 @@ module.exports = function(grunt) {
     'copy:imgs_debug','copy:imgs_release',
     'copy:libs_debug','copy:libs_release',
     'exportJSON',
-    'copy:license'
+    'copy:license',
+    'normalizeBuild'
   ]);
 
   grunt.registerTask('docs',[
-    'jsdoc:docs','replace:docs'
+    'jsdoc:docs','replace:docs','normalizeDocs'
   ]);
 
   grunt.registerTask('default','build');
