@@ -188,7 +188,7 @@
           "Packages": ["Controls.js","Controls.js UI"]
         },
         "bbbfly-cjs-controls": {
-          "Packages": ["panel","image"]
+          "Packages": ["panel","image","button"]
         }
       }
     },

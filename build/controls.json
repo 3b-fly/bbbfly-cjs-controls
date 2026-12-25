@@ -258,7 +258,8 @@
         "bbbfly-cjs-controls": {
           "Packages": [
             "panel",
-            "image"
+            "image",
+            "button"
           ]
         }
       }

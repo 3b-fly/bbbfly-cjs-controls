@@ -7,6 +7,7 @@
 
 var bbbfly = bbbfly || {};
 bbbfly.progressbar = {};
+bbbfly.progressbutton = {};
 bbbfly.progressbar._reset = function(){
   this.EndProcess();
 };
@@ -93,6 +94,63 @@ bbbfly.progressbar._onEnabledChanged = function(){
   var indicator = this.Controls.Indicator;
   if(indicator){indicator.SetVisible(this.Enabled);}
 };
+bbbfly.progressbutton._getText = function(){
+  if(!this._InProcess){
+    return this.GetText.callParent();
+  }
+
+  if(String.isString(this.ProcessText)){
+    return this.ProcessText;
+  }
+  else if(String.isString(this.ProcessTextRes)){
+    return ngTxt(this.ProcessTextRes);
+  }
+  return null;
+};
+bbbfly.progressbutton._getIcon = function(){
+  if(!this._InProcess){
+    return this.GetIcon.callParent();
+  }
+  return (Object.isObject(this.ProcessIcon)
+    ? this.ProcessIcon : {});
+};
+bbbfly.progressbutton._startProcess = function(){
+  if(!this._InProcess){
+    this._InProcess = true;
+
+    this.SetReadOnly(true);
+    this.Update();
+  }
+};
+bbbfly.progressbutton._endProcess = function(){
+  if(this._InProcess){
+    this._InProcess = false;
+
+    this.SetReadOnly(false);
+    this.Update();
+  }
+};
+bbbfly.progressbutton._runCooldown = function(duration){
+  if(!Number.isInteger(duration)){duration = 0;}
+  if(duration <= 0){return;}
+
+  this.StartProcess();
+  var self = this;
+
+  if(this._CooldownTimer){
+    clearTimeout(this._CooldownTimer);
+  }
+
+  this._CooldownTimer = function(){
+    clearTimeout(self._CooldownTimer);
+    self.EndProcess();
+  };
+
+  setTimeout(this._CooldownTimer,(duration*1000));
+};
+bbbfly.progressbutton._onClick = function(){
+  this.RunCooldown(this.CooldownDuration);
+};
 bbbfly.ProgressRing = function(def,ref,parent){
   return ngCreateControlAsType(def,'bbbfly.Image',ref,parent);
 };
@@ -125,10 +183,39 @@ bbbfly.ProgressBar = function(def,ref,parent){
 
   return ngCreateControlAsType(def,'bbbfly.Frame',ref,parent);
 };
+bbbfly.ProgressButton = function(def,ref,parent){
+  def = def || {};
+
+  ng_MergeDef(def,{
+    Data: {
+      CooldownDuration: 0,
+      Icon: true,
+
+      ProcessText: null,
+      ProcessTextRes: null,
+      ProcessIcon: null,
+      _InProcess: false,
+      _CooldownTimer: null
+    },
+    Events: {
+      OnClick: bbbfly.progressbutton._onClick
+    },
+    Methods: {
+      GetText: bbbfly.progressbutton._getText,
+      GetIcon: bbbfly.progressbutton._getIcon,
+      StartProcess: bbbfly.progressbutton._startProcess,
+      EndProcess: bbbfly.progressbutton._endProcess,
+      RunCooldown: bbbfly.progressbutton._runCooldown
+    }
+  });
+
+  return ngCreateControlAsType(def,'bbbfly.Button',ref,parent);
+};
 ngUserControls = ngUserControls || new Array();
 ngUserControls['bbbfly_progress'] = {
   OnInit: function(){
     ngRegisterControlType('bbbfly.ProgressRing',bbbfly.ProgressRing);
     ngRegisterControlType('bbbfly.ProgressBar',bbbfly.ProgressBar);
+    ngRegisterControlType('bbbfly.ProgressButton',bbbfly.ProgressButton);
   }
 };
