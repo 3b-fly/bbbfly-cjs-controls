@@ -15,6 +15,30 @@ bbbfly.map.control.export._close = function(){
   var ctrl = this.ParentControl.Owner.Owner;
   ctrl.SetVisible(false);
 };
+bbbfly.map.control.export._export = function(){
+  var btnsPanel = this.ParentControl.ParentControl;
+  var ctrl = btnsPanel.Owner.Owner;
+  
+  if(Function.isFunction(ctrl.DoExport)){
+    var options = ctrl.GetOptions();
+    ctrl.DoExport(options);
+  }
+};
+bbbfly.map.control.export._getOptions = function(){
+  var list = this.Controls.List;
+
+  var options = {};
+  if(Array.isArray(list.Items)){
+    for(var i in list.Items){
+      var item = list.Items[i];
+
+      if(String.isString(item.ID) && item.ID){
+        options[item.ID] = !!item.Checked;
+      }
+    }
+  }
+  return options;
+};
 bbbfly.MapExport = function(def,ref,parent){
   def = def || {};
 
@@ -37,7 +61,30 @@ bbbfly.MapExport = function(def,ref,parent){
             Events: { OnClick: bbbfly.map.control.export._close }
           }
         }
+      },
+      List: {
+        Type: 'bbbfly.List'
+      },
+      ButtonsPanel: {
+        Type: 'bbbfly.Panel',
+        ParentReferences: false,
+        Controls: {
+          Buttons: {
+            Type: 'bbbfly.Panel',
+            Controls: {
+              Export: {
+                Type: 'bbbfly.Button',
+                Data: { TextRes: 'bbbfly_map_control_export_export' },
+                Events: { OnClick: bbbfly.map.control.export._export }
+              }
+            }
+          }
+        }
       }
+    },
+    Methods: {
+      GetOptions: bbbfly.map.control.export._getOptions,
+      DoExport: null
     }
   });
 

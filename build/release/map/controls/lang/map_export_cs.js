@@ -5,4 +5,4 @@
  * @license see license in 'LICENSE' file
 */
 
-var ngc_Lang=ngc_Lang||{};ngc_Lang.cs=ngc_Lang.cs||{};ngc_Lang.cs.bbbfly_map_control_export_title="Export dat:";ngc_Lang.cs.bbbfly_map_control_export_close="Zav\u0159\u00edt";
+var ngc_Lang=ngc_Lang||{};ngc_Lang.cs=ngc_Lang.cs||{};ngc_Lang.cs.bbbfly_map_control_export_title="Export dat:";ngc_Lang.cs.bbbfly_map_control_export_close="Zav\u0159\u00edt";ngc_Lang.cs.bbbfly_map_control_export_export="Exportovat";

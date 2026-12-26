@@ -11,3 +11,4 @@ ngc_Lang.en = ngc_Lang.en || {};
 
 ngc_Lang.en.bbbfly_map_control_export_title = 'Data Export:';
 ngc_Lang.en.bbbfly_map_control_export_close = 'Close';
+ngc_Lang.en.bbbfly_map_control_export_export = 'Export';
